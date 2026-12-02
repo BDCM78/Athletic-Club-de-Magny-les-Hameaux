@@ -1,29 +1,67 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-<link rel="icon" type="image/png" href="Logo_officiel.png">
 
 <head>
-    <meta>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Premier logo officiel - ACMH</title>
+    <link rel="icon" type="image/png" href="Logo_officiel.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
 
     <style>
-
-        /* BASE DU SITE */
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        :root {
+            --yellow: #ffdf00;
+            --yellow-light: #fff36b;
+            --black: #050505;
+            --dark: #101010;
+            --white: #f5f5f5;
+        }
+
         body {
-            background-color: #000;
-            color: white;
-            font-family: Arial, sans-serif;
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Orbitron', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes apparition {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fondu {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes lumiere {
+            0%, 100% {
+                text-shadow: 0 0 8px rgba(255,223,0,0.2);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255,223,0,0.6);
+            }
         }
 
         /* IMAGE DE COUVERTURE */
@@ -33,6 +71,7 @@
             height: 480px;
             position: relative;
             overflow: hidden;
+            animation: fondu 1.5s ease;
         }
 
         .image-titre img {
@@ -49,41 +88,44 @@
             inset: 0;
             background: linear-gradient(
                 to bottom,
-                rgba(0,0,0,0) 25%,
-                rgba(0,0,0,0.3) 55%,
-                #000 100%
+                rgba(0,0,0,0) 20%,
+                rgba(0,0,0,0.35) 60%,
+                var(--black) 100%
             );
         }
 
-        /* CONTENU DE L'ARTICLE */
+        /* CONTENU */
 
         .article {
             max-width: 1000px;
             margin: -35px auto 0;
-            padding: 0 25px 50px;
+            padding: 0 25px 60px;
             position: relative;
             z-index: 2;
+            animation: apparition 1.2s ease;
         }
 
         h1 {
-            color: #ffcc00;
-            font-size: 34px;
-            font-weight: bold;
-            text-transform: uppercase;
-            margin-bottom: 15px;
+            color: var(--yellow);
+            font-family: 'Permanent Marker', cursive;
+            font-size: 38px;
+            margin-bottom: 18px;
+            animation: lumiere 4s infinite;
         }
 
         .date {
-            color: #999;
-            font-size: 14px;
-            margin-bottom: 25px;
+            color: #888;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
         }
 
         .description {
-            color: white;
-            font-size: 17px;
-            line-height: 1.8;
-            margin-bottom: 35px;
+            color: var(--white);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            line-height: 2;
+            margin-bottom: 40px;
         }
 
         /* CARROUSEL */
@@ -92,14 +134,18 @@
             position: relative;
             width: 100%;
             max-width: 900px;
-            margin: 40px auto 15px;
+            margin: 45px auto 15px;
             overflow: hidden;
+            border: 1px solid rgba(255,223,0,0.35);
+            box-shadow: 0 0 25px rgba(255,223,0,0.08);
+            background: var(--dark);
         }
 
         .carrousel img {
             width: 100%;
             height: auto;
             display: block;
+            animation: fondu 0.4s ease;
         }
 
         /* FLÈCHES */
@@ -108,18 +154,19 @@
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.4);
-            color: #ffcc00;
+            background: rgba(0,0,0,0.35);
+            color: var(--yellow);
             border: none;
-            font-size: 32px;
-            padding: 15px 19px;
+            font-size: 30px;
+            padding: 18px 20px;
             cursor: pointer;
             transition: 0.3s;
             z-index: 3;
         }
 
         .fleche:hover {
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0,0,0,0.8);
+            color: var(--yellow-light);
         }
 
         .fleche.gauche {
@@ -134,70 +181,97 @@
 
         .points {
             text-align: center;
-            margin: 20px 0 40px;
+            margin: 22px 0 45px;
         }
 
         .points span {
             display: inline-block;
-            color: #666;
+            color: #555;
             font-size: 17px;
-            margin: 0 7px;
+            margin: 0 8px;
             cursor: pointer;
             transition: 0.3s;
         }
 
-        .points span:hover {
-            color: #ffcc00;
-        }
-
+        .points span:hover,
         .points span.actif {
-            color: #ffcc00;
+            color: var(--yellow);
+            text-shadow: 0 0 10px var(--yellow);
         }
 
         /* RETOUR */
 
         .retour {
             display: inline-block;
-            color: #ffcc00;
+            color: var(--yellow);
             text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
             font-weight: bold;
+            font-size: 13px;
+            letter-spacing: 1px;
             margin-top: 20px;
+            padding: 13px 20px;
+            border: 1px solid var(--yellow);
             transition: 0.3s;
         }
 
         .retour:hover {
-            color: white;
+            color: var(--black);
+            background: var(--yellow);
+            box-shadow: 0 0 18px rgba(255,223,0,0.35);
         }
 
-        /* VERSION TÉLÉPHONE */
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid rgba(255,223,0,0.25);
+            padding: 30px 15px;
+            text-align: center;
+            background: #080808;
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 2px;
+            line-height: 2;
+        }
+
+        footer strong {
+            color: var(--yellow);
+        }
+
+        /* TÉLÉPHONE */
 
         @media (max-width: 600px) {
-
             .image-titre {
                 height: 300px;
             }
 
             .article {
-                padding: 0 18px 35px;
+                padding: 0 18px 40px;
             }
 
             h1 {
-                font-size: 25px;
+                font-size: 27px;
+            }
+
+            .date {
+                font-size: 10px;
             }
 
             .description {
-                font-size: 15px;
+                font-size: 12px;
+                line-height: 1.9;
             }
 
             .fleche {
-                font-size: 22px;
-                padding: 10px 13px;
+                font-size: 21px;
+                padding: 11px 14px;
             }
 
+            .retour {
+                font-size: 11px;
+            }
         }
-
     </style>
-
 </head>
 
 <body>
@@ -208,10 +282,9 @@
         <img src="Actu_newlogo1.png" alt="Premier logo officiel de l'ACMH">
     </div>
 
-
     <!-- ARTICLE -->
 
-    <div class="article">
+    <main class="article">
 
         <h1>Premier logo "officiel" pour l'ACMH !</h1>
 
@@ -219,7 +292,7 @@
             ACTUALITÉ ACMH | 26 NOVEMBRE 2026
         </p>
 
-        <p class="description">
+        <div class="description">
 
             Découvrez le premier logo officiel de l'Athletic Club
             Magny-les-Hameaux !
@@ -242,26 +315,25 @@
             Il a fallu recourir à une voix extérieure pour départager
             les logos. Nous remercions sincèrement cette personne.
 
-        </p>
-
+        </div>
 
         <!-- CARROUSEL -->
 
         <div class="carrousel">
 
-            <button class="fleche gauche" onclick="changerImage(-1)">
+            <button class="fleche gauche" onclick="changerImage(-1)" aria-label="Image précédente">
                 ❮
             </button>
 
-            <img id="imageActuelle" src="TeasingNewLogo1.png"
+            <img id="imageActuelle"
+                 src="TeasingNewLogo1.png"
                  alt="Présentation du nouveau logo">
 
-            <button class="fleche droite" onclick="changerImage(1)">
+            <button class="fleche droite" onclick="changerImage(1)" aria-label="Image suivante">
                 ❯
             </button>
 
         </div>
-
 
         <!-- POINTS -->
 
@@ -275,15 +347,21 @@
 
         </div>
 
-
         <!-- RETOUR -->
 
         <a href="index.html" class="retour">
             ← RETOUR AU SITE
         </a>
 
-    </div>
+    </main>
 
+    <!-- FOOTER -->
+
+    <footer>
+        <strong>CECI N'EST PAS UN SITE, C'EST UNE HISTOIRE.</strong>
+        <br>
+        © ACMH — TOUS DROITS RÉSERVÉS
+    </footer>
 
     <!-- JAVASCRIPT DU CARROUSEL -->
 
@@ -303,15 +381,15 @@
 
             indexActuel = index;
 
-            document.getElementById("imageActuelle").src =
-                images[indexActuel];
+            const image = document.getElementById("imageActuelle");
+
+            image.src = images[indexActuel];
 
             const points = document.querySelectorAll(".points span");
 
             points.forEach((point, i) => {
                 point.classList.toggle("actif", i === indexActuel);
             });
-
         }
 
         function changerImage(direction) {
@@ -327,11 +405,10 @@
             }
 
             afficherImage(indexActuel);
-
         }
 
     </script>
 
 </body>
-
 </html>
+
