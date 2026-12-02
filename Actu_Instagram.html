@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<link rel="icon" type="image/png" href="Logo_officiel.png">
+
+<head>
+    <meta>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Premier logo officiel - ACMH</title>
+
+    <style>
+
+        /* BASE DU SITE */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* IMAGE DE COUVERTURE */
+
+        .image-titre {
+            width: 100%;
+            height: 480px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-titre img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .image-titre::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(0,0,0,0) 25%,
+                rgba(0,0,0,0.3) 55%,
+                #000 100%
+            );
+        }
+
+        /* CONTENU DE L'ARTICLE */
+
+        .article {
+            max-width: 1000px;
+            margin: -35px auto 0;
+            padding: 0 25px 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            color: #ffcc00;
+            font-size: 34px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .date {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .description {
+            color: white;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        /* CARROUSEL */
+
+        .carrousel {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 40px auto 15px;
+            overflow: hidden;
+        }
+
+        .carrousel img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* FLÈCHES */
+
+        .fleche {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.4);
+            color: #ffcc00;
+            border: none;
+            font-size: 32px;
+            padding: 15px 19px;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 3;
+        }
+
+        .fleche:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .fleche.gauche {
+            left: 0;
+        }
+
+        .fleche.droite {
+            right: 0;
+        }
+
+        /* POINTS DE NAVIGATION */
+
+        .points {
+            text-align: center;
+            margin: 20px 0 40px;
+        }
+
+        .points span {
+            display: inline-block;
+            color: #666;
+            font-size: 17px;
+            margin: 0 7px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .points span:hover {
+            color: #ffcc00;
+        }
+
+        .points span.actif {
+            color: #ffcc00;
+        }
+
+        /* RETOUR */
+
+        .retour {
+            display: inline-block;
+            color: #ffcc00;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .retour:hover {
+            color: white;
+        }
+
+        /* VERSION TÉLÉPHONE */
+
+        @media (max-width: 600px) {
+
+            .image-titre {
+                height: 300px;
+            }
+
+            .article {
+                padding: 0 18px 35px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .description {
+                font-size: 15px;
+            }
+
+            .fleche {
+                font-size: 22px;
+                padding: 10px 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- IMAGE DE COUVERTURE -->
+
+    <div class="image-titre">
+        <img src="Actu_Instagram.png" alt="Suivez nous sur Instagram!">
+    </div>
+
+
+    <!-- ARTICLE -->
+
+    <div class="article">
+
+        <h1>Suivez nous sur Instagram!</h1>
+
+        <p class="date">
+            ACTUALITÉ ACMH | 2 DÉCEMBRE 2026
+        </p>
+
+        <p class="description">
+
+            L'ACMH est à présent sur Instagram! Vous pouvez-nous contacter à tout moment sur l'appli, on essaiera de vous répondre au plus vite!
+
+            <br><br>
+
+            Pour nous contacter il faudra avoir un motif précis:
+
+            <br><br>
+
+            1. Une proposition de collaboration (pour les proffesionnels)
+
+            <br>
+          
+          2. Un conseil pour la gestion du club (les clubs de footballs)
+
+          <br>
+
+          3. Une question sur le club pour des informations sur la création et encore...
+
+          <br> <br>
+
+          Abonnez-vous pour nous soutenir dans notre projet ambitieux, on vous expliquera toute la création du club!
+
+        </p>
+ <style>
+   color= "yellow"
+      <a href="https://www.instagram.com/acmh_officiel/">
+            PAGE INSTAGRAM
+        </a>
+   </style>
+      
+
+        <!-- RETOUR -->
+
+        <a href="index.html" class="retour">
+            ← RETOUR AU SITE
+        </a>
+
+    </div>
+
+
+    <!-- JAVASCRIPT DU CARROUSEL -->
+
+    <script>
+
+        const images = [
+            "TeasingNewLogo1.png",
+            "TeasingNewLogo2.png",
+            "TeasingNewLogo3.png",
+            "TeasingNewLogo4.png",
+            "TeasingNewLogo5.png"
+        ];
+
+        let indexActuel = 0;
+
+        function afficherImage(index) {
+
+            indexActuel = index;
+
+            document.getElementById("imageActuelle").src =
+                images[indexActuel];
+
+            const points = document.querySelectorAll(".points span");
+
+            points.forEach((point, i) => {
+                point.classList.toggle("actif", i === indexActuel);
+            });
+
+        }
+
+        function changerImage(direction) {
+
+            indexActuel += direction;
+
+            if (indexActuel >= images.length) {
+                indexActuel = 0;
+            }
+
+            if (indexActuel < 0) {
+                indexActuel = images.length - 1;
+            }
+
+            afficherImage(indexActuel);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
