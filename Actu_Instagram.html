@@ -1,313 +1,477 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-<link rel="icon" type="image/png" href="Logo_officiel.png">
 
 <head>
-    <meta>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Premier logo officiel - ACMH</title>
+    <title>Instagram officiel - ACMH</title>
 
-    <style>
+    <link rel="icon" type="image/png" href="Logo_officiel.png">
 
-        /* BASE DU SITE */
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
 
-        body {
-            background-color: #000;
-            color: white;
-            font-family: Arial, sans-serif;
-        }
+<style>
 
-        /* IMAGE DE COUVERTURE */
+/* ==========================================
+   1. BASE ET COULEURS
+========================================== */
 
-        .image-titre {
-            width: 100%;
-            height: 480px;
-            position: relative;
-            overflow: hidden;
-        }
+:root {
+    --yellow: #ffdf00;
+    --yellow-light: #fff36b;
+    --black: #050505;
+    --dark: #101010;
+    --white: #f5f5f5;
+    --grey: #999;
+}
 
-        .image-titre img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            display: block;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .image-titre::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to bottom,
-                rgba(0,0,0,0) 25%,
-                rgba(0,0,0,0.3) 55%,
-                #000 100%
-            );
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        /* CONTENU DE L'ARTICLE */
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Orbitron', sans-serif;
+    overflow-x: hidden;
+}
 
-        .article {
-            max-width: 1000px;
-            margin: -35px auto 0;
-            padding: 0 25px 50px;
-            position: relative;
-            z-index: 2;
-        }
+::selection {
+    background: var(--yellow);
+    color: black;
+}
 
-        h1 {
-            color: #ffcc00;
-            font-size: 34px;
-            font-weight: bold;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-        }
 
-        .date {
-            color: #999;
-            font-size: 14px;
-            margin-bottom: 25px;
-        }
+/* ==========================================
+   2. ANIMATIONS
+========================================== */
 
-        .description {
-            color: white;
-            font-size: 17px;
-            line-height: 1.8;
-            margin-bottom: 35px;
-        }
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
 
-        /* CARROUSEL */
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-        .carrousel {
-            position: relative;
-            width: 100%;
-            max-width: 900px;
-            margin: 40px auto 15px;
-            overflow: hidden;
-        }
+@keyframes fondu {
+    from {
+        opacity: 0;
+    }
 
-        .carrousel img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
+    to {
+        opacity: 1;
+    }
+}
 
-        /* FLÈCHES */
+@keyframes lumiere {
+    0%, 100% {
+        text-shadow: 0 0 8px rgba(255,223,0,.25);
+    }
 
-        .fleche {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0, 0, 0, 0.4);
-            color: #ffcc00;
-            border: none;
-            font-size: 32px;
-            padding: 15px 19px;
-            cursor: pointer;
-            transition: 0.3s;
-            z-index: 3;
-        }
+    50% {
+        text-shadow: 0 0 22px rgba(255,223,0,.75);
+    }
+}
 
-        .fleche:hover {
-            background: rgba(0, 0, 0, 0.8);
-        }
 
-        .fleche.gauche {
-            left: 0;
-        }
+/* ==========================================
+   3. IMAGE DE COUVERTURE
+========================================== */
 
-        .fleche.droite {
-            right: 0;
-        }
+.image-titre {
+    width: 100%;
+    height: 480px;
 
-        /* POINTS DE NAVIGATION */
+    position: relative;
+    overflow: hidden;
 
-        .points {
-            text-align: center;
-            margin: 20px 0 40px;
-        }
+    background: #080808;
+}
 
-        .points span {
-            display: inline-block;
-            color: #666;
-            font-size: 17px;
-            margin: 0 7px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+.image-titre img {
+    width: 100%;
+    height: 100%;
 
-        .points span:hover {
-            color: #ffcc00;
-        }
+    object-fit: cover;
+    object-position: center;
 
-        .points span.actif {
-            color: #ffcc00;
-        }
+    display: block;
 
-        /* RETOUR */
+    animation: fondu 2s ease;
+}
 
-        .retour {
-            display: inline-block;
-            color: #ffcc00;
-            text-decoration: none;
-            font-weight: bold;
-            margin-top: 20px;
-            transition: 0.3s;
-        }
+.image-titre::after {
+    content: "";
 
-        .retour:hover {
-            color: white;
-        }
+    position: absolute;
+    inset: 0;
 
-        /* VERSION TÉLÉPHONE */
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0) 25%,
+        rgba(0,0,0,.3) 55%,
+        #050505 100%
+    );
+}
 
-        @media (max-width: 600px) {
 
-            .image-titre {
-                height: 300px;
-            }
+/* ==========================================
+   4. CONTENU DE L'ARTICLE
+========================================== */
 
-            .article {
-                padding: 0 18px 35px;
-            }
+.article {
+    width: 100%;
+    max-width: 1000px;
 
-            h1 {
-                font-size: 25px;
-            }
+    margin: -35px auto 0;
+    padding: 0 25px 70px;
 
-            .description {
-                font-size: 15px;
-            }
+    position: relative;
+    z-index: 2;
 
-            .fleche {
-                font-size: 22px;
-                padding: 10px 13px;
-            }
+    animation: apparition 1.2s ease;
+}
 
-        }
+h1 {
+    color: var(--yellow);
 
-    </style>
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 900;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.4;
+
+    margin-bottom: 18px;
+}
+
+.date {
+    color: var(--grey);
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    margin-bottom: 35px;
+}
+
+.description {
+    color: var(--white);
+
+    font-size: 14px;
+    line-height: 2.2;
+    letter-spacing: .3px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   5. LIEN INSTAGRAM
+========================================== */
+
+.instagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 550px;
+
+    margin: 45px auto;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255,223,0,.09),
+            transparent 75%
+        );
+
+    border: 1px solid rgba(255,223,0,.2);
+    border-radius: 8px;
+}
+
+.instagram p {
+    color: var(--yellow);
+
+    font-family: 'Permanent Marker', cursive;
+    font-size: 21px;
+
+    margin-bottom: 25px;
+}
+
+.instagram a {
+    display: inline-block;
+
+    padding: 17px 30px;
+
+    background: var(--yellow);
+    color: #050505;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    border-radius: 4px;
+
+    transition: .3s ease;
+}
+
+.instagram a:hover {
+    background: white;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 0 25px rgba(255,223,0,.35);
+}
+
+
+/* ==========================================
+   6. RETOUR AU SITE
+========================================== */
+
+.retour {
+    display: inline-block;
+
+    color: var(--yellow);
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    margin-top: 30px;
+
+    transition: .3s ease;
+}
+
+.retour:hover {
+    color: white;
+    transform: translateX(-5px);
+}
+
+
+/* ==========================================
+   7. FOOTER
+========================================== */
+
+footer {
+    padding: 45px 20px;
+
+    text-align: center;
+
+    background: #040404;
+
+    border-top: 1px solid rgba(255,223,0,.15);
+}
+
+footer p {
+    color: #777;
+
+    font-size: 9px;
+    letter-spacing: 3px;
+    line-height: 2;
+}
+
+
+/* ==========================================
+   8. ACCESSIBILITÉ
+========================================== */
+
+:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================
+   9. RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .image-titre {
+        height: 300px;
+    }
+
+    .article {
+        padding: 0 18px 45px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .date {
+        font-size: 9px;
+        line-height: 2;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .instagram {
+        padding: 28px 15px;
+    }
+
+    .instagram p {
+        font-size: 18px;
+    }
+
+    .instagram a {
+        font-size: 10px;
+        padding: 15px 20px;
+    }
+
+}
+
+</style>
 
 </head>
 
+
 <body>
 
-    <!-- IMAGE DE COUVERTURE -->
 
-    <div class="image-titre">
-        <img src="Actu_Instagram.png" alt="Suivez nous sur Instagram!">
+<!-- ==========================================
+     10. IMAGE DE COUVERTURE
+========================================== -->
+
+<div class="image-titre">
+
+    <img
+        src="Actu_Instagram.png"
+        alt="L'ACMH arrive sur Instagram">
+
+</div>
+
+
+<!-- ==========================================
+     11. ARTICLE
+========================================== -->
+
+<main class="article">
+
+    <h1>
+        SUIVEZ-NOUS SUR INSTAGRAM !
+    </h1>
+
+    <p class="date">
+        ACTUALITÉ ACMH | 2 DÉCEMBRE 2026
+    </p>
+
+
+    <p class="description">
+
+        L'ACMH est à présent sur Instagram ! Vous pouvez nous contacter à tout moment sur l'application. Nous essaierons de vous répondre au plus vite !
+
+        <br><br>
+
+        Pour nous contacter, il faudra avoir un motif précis :
+
+        <br><br>
+
+        <strong>1.</strong> Une proposition de collaboration (pour les professionnels).
+
+        <br><br>
+
+        <strong>2.</strong> Un conseil pour la gestion du club (les clubs de football).
+
+        <br><br>
+
+        <strong>3.</strong> Une question sur le club pour obtenir des informations sur sa création et son développement.
+
+        <br><br>
+
+        Abonnez-vous pour nous soutenir dans notre projet ambitieux ! Nous vous expliquerons toute la création du club et vous pourrez suivre son évolution.
+
+    </p>
+
+
+    <!-- ==========================================
+         12. INSTAGRAM
+    ========================================== -->
+
+    <div class="instagram">
+
+        <p>
+            REJOIGNEZ L'AVENTURE ACMH !
+        </p>
+
+        <a
+            href="https://www.instagram.com/acmh_officiel/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            PAGE INSTAGRAM ↗
+
+        </a>
+
     </div>
 
 
-    <!-- ARTICLE -->
+    <!-- ==========================================
+         13. RETOUR
+    ========================================== -->
 
-    <div class="article">
+    <a href="index.html" class="retour">
 
-        <h1>Suivez nous sur Instagram!</h1>
+        ← RETOUR AU SITE
 
-        <p class="date">
-            ACTUALITÉ ACMH | 2 DÉCEMBRE 2026
-        </p>
+    </a>
 
-        <p class="description">
-
-            L'ACMH est à présent sur Instagram! Vous pouvez-nous contacter à tout moment sur l'appli, on essaiera de vous répondre au plus vite!
-
-            <br><br>
-
-            Pour nous contacter il faudra avoir un motif précis:
-
-            <br><br>
-
-            1. Une proposition de collaboration (pour les proffesionnels)
-
-            <br>
-          
-          2. Un conseil pour la gestion du club (les clubs de footballs)
-
-          <br>
-
-          3. Une question sur le club pour des informations sur la création et encore...
-
-          <br> <br>
-
-          Abonnez-vous pour nous soutenir dans notre projet ambitieux, on vous expliquera toute la création du club!
-
-        </p>
- <style>
-   color= "yellow"
-      <a href="https://www.instagram.com/acmh_officiel/">
-            PAGE INSTAGRAM
-        </a>
-   </style>
-      
-
-        <!-- RETOUR -->
-
-        <a href="index.html" class="retour">
-            ← RETOUR AU SITE
-        </a>
-
-    </div>
+</main>
 
 
-    <!-- JAVASCRIPT DU CARROUSEL -->
+<!-- ==========================================
+     14. FOOTER
+========================================== -->
 
-    <script>
+<footer>
 
-        const images = [
-            "TeasingNewLogo1.png",
-            "TeasingNewLogo2.png",
-            "TeasingNewLogo3.png",
-            "TeasingNewLogo4.png",
-            "TeasingNewLogo5.png"
-        ];
+    <p>
+        ATHLETIC CLUB DE MAGNY-LES-HAMEAUX
+    </p>
 
-        let indexActuel = 0;
+    <br>
 
-        function afficherImage(index) {
+    <p>
+        © ACMH — TOUS DROITS RÉSERVÉS
+    </p>
 
-            indexActuel = index;
+</footer>
 
-            document.getElementById("imageActuelle").src =
-                images[indexActuel];
-
-            const points = document.querySelectorAll(".points span");
-
-            points.forEach((point, i) => {
-                point.classList.toggle("actif", i === indexActuel);
-            });
-
-        }
-
-        function changerImage(direction) {
-
-            indexActuel += direction;
-
-            if (indexActuel >= images.length) {
-                indexActuel = 0;
-            }
-
-            if (indexActuel < 0) {
-                indexActuel = images.length - 1;
-            }
-
-            afficherImage(indexActuel);
-
-        }
-
-    </script>
 
 </body>
-
 </html>
