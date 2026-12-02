@@ -1,19 +1,20 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-<link rel="icon" type="image/png" href="Logo_officiel.png">
 
-   
 <head>
-<meta>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Site officiel de l'Athletic Club de Magny-les-Hameaux. Il n'y a pas de secret dans la réussite.">
 
-<title>ACMH | Athletic Club de Magny-les-Hameaux</title>
+    <title>ACMH | Athletic Club de Magny-les-Hameaux</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="Logo_officiel.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
 
 <style>
 
@@ -21,15 +22,6 @@
    1. BASE ET COULEURS
 ========================================== */
 
-   .carre {
-    background-color: #242424;
-    padding: 20px;
-    width: 440px;
-    border-radius: 8px;
-    color: white;
-    margin: 20px auto;
-}
-   
 :root {
     --yellow: #ffdf00;
     --yellow-light: #fff36b;
@@ -66,7 +58,7 @@ section {
     scroll-margin-top: 95px;
 }
 
-/* Grain très discret */
+/* Grain discret */
 
 body::before {
     content: "";
@@ -88,6 +80,7 @@ body::before {
         opacity: 0;
         transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -98,6 +91,7 @@ body::before {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-8px);
     }
@@ -109,6 +103,7 @@ body::before {
             0 0 25px rgba(255,223,0,.08),
             inset 0 0 35px rgba(255,223,0,.035);
     }
+
     50% {
         box-shadow:
             0 0 65px rgba(255,223,0,.2),
@@ -120,6 +115,7 @@ body::before {
     0%, 100% {
         text-shadow: 0 0 8px rgba(255,223,0,.25);
     }
+
     50% {
         text-shadow: 0 0 22px rgba(255,223,0,.75);
     }
@@ -137,11 +133,15 @@ header {
     width: 100%;
     height: 90px;
     z-index: 100;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background: rgba(5,5,5,.88);
     backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
     border-bottom: 1px solid rgba(255,223,0,.12);
 }
 
@@ -150,25 +150,32 @@ header {
 .menu-toggle {
     position: absolute;
     right: 35px;
+
     width: 48px;
     height: 48px;
+
     background: transparent;
     border: none;
     cursor: pointer;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 7px;
+
     z-index: 102;
 }
 
 .menu-toggle span {
     width: 29px;
     height: 3px;
+
     background: var(--yellow);
     border-radius: 3px;
+
     transition: .35s ease;
+
     box-shadow: 0 0 8px rgba(255,223,0,.25);
 }
 
@@ -190,18 +197,25 @@ nav {
     position: absolute;
     top: 90px;
     right: 0;
+
     width: 320px;
     max-height: calc(100vh - 100px);
     overflow-y: auto;
+
     padding: 15px 22px;
+
     background: rgba(5,5,5,.97);
+
     display: flex;
     flex-direction: column;
     gap: 3px;
+
     opacity: 0;
     visibility: hidden;
     transform: translateY(-15px);
+
     transition: .3s ease;
+
     box-shadow: 0 20px 45px rgba(0,0,0,.6);
 }
 
@@ -213,12 +227,16 @@ nav.active {
 
 nav a {
     padding: 17px 8px;
+
     color: #eee;
     text-decoration: none;
+
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.5px;
+
     border-bottom: 1px solid rgba(255,255,255,.08);
+
     transition: .25s ease;
 }
 
@@ -240,12 +258,15 @@ nav a:hover {
 
 .accueil {
     position: relative;
+
     min-height: 100vh;
     padding: 125px 20px 75px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     text-align: center;
     overflow: hidden;
 
@@ -258,39 +279,46 @@ nav a:hover {
         #050505;
 }
 
-/* Grand cercle central */
-
 .accueil::before {
     content: "";
+
     position: absolute;
+
     width: min(570px, 85vw);
     aspect-ratio: 1;
+
     border-radius: 50%;
     border: 1px solid rgba(255,223,0,.38);
+
     animation: pulsation 5s infinite ease-in-out;
 }
 
-/* Deuxième cercle subtil */
-
 .accueil::after {
     content: "";
+
     position: absolute;
+
     width: min(610px, 91vw);
     aspect-ratio: 1;
+
     border-radius: 50%;
     border: 1px solid rgba(255,223,0,.09);
+
     pointer-events: none;
 }
 
 .logo {
     position: relative;
     z-index: 2;
+
     width: 330px;
     max-width: 72%;
     height: auto;
+
     filter:
         drop-shadow(0 0 20px rgba(255,223,0,.3))
         drop-shadow(0 0 50px rgba(255,223,0,.12));
+
     animation:
         apparition 1.5s ease,
         flottement 6s ease-in-out infinite;
@@ -299,23 +327,31 @@ nav a:hover {
 h1 {
     position: relative;
     z-index: 2;
+
     max-width: 950px;
     margin-top: 38px;
+
     color: var(--yellow);
+
     font-size: clamp(19px, 3.2vw, 34px);
     font-weight: 900;
     letter-spacing: 2px;
     line-height: 1.5;
+
     animation: apparition 1.8s ease;
 }
 
 .devise {
     position: relative;
     z-index: 2;
+
     margin-top: 22px;
+
     color: var(--yellow-light);
+
     font-family: 'Permanent Marker', cursive;
     font-size: clamp(16px, 3vw, 23px);
+
     animation: lumiere 4s infinite;
 }
 
@@ -326,27 +362,37 @@ h1 {
 
 .section-tag {
     display: block;
+
     margin-bottom: 14px;
+
     text-align: center;
+
     color: #777;
+
     font-size: 9px;
     letter-spacing: 5px;
 }
 
 h2 {
     color: var(--yellow);
+
     font-size: clamp(23px, 4vw, 36px);
     font-weight: 900;
     letter-spacing: 4px;
+
     text-align: center;
+
     margin-bottom: 20px;
+
     animation: lumiere 5s infinite;
 }
 
 .titre-graffiti {
     color: var(--yellow);
+
     font-family: 'Permanent Marker', cursive;
     font-size: clamp(20px, 4vw, 29px);
+
     text-align: center;
     line-height: 1.5;
 }
@@ -356,12 +402,14 @@ h2 {
     justify-content: center;
     align-items: center;
     gap: 17px;
+
     margin: 28px auto 42px;
 }
 
 .separateur span {
     width: 75px;
     height: 1px;
+
     background: linear-gradient(90deg, transparent, var(--yellow));
 }
 
@@ -381,40 +429,90 @@ h2 {
 
 .actualites {
     padding: 110px 20px;
+
     text-align: center;
+
     background: linear-gradient(180deg, #080808, #0c0c0c);
 }
 
 .actualite-carte {
     max-width: 900px;
-    min-height: 230px;
     margin: auto;
-    padding: 45px 25px;
+    padding: 35px 20px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(255,223,0,.06),
-            transparent 70%
-        );
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(255,223,0,.06),
+        transparent 70%
+    );
+}
+
+/* Carte cliquable */
+
+.carte-lien {
+    display: block;
+
+    width: 100%;
+    max-width: 480px;
+
+    padding: 20px;
+
+    margin: 15px auto;
+
+    background: #242424;
+
+    border: 1px solid rgba(255,223,0,.12);
+    border-radius: 8px;
+
+    color: white;
+    text-decoration: none;
+
+    transition: .3s ease;
+}
+
+.carte-lien:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--yellow);
+
+    box-shadow: 0 0 25px rgba(255,223,0,.12);
+}
+
+.carte-lien img {
+    display: block;
+
+    width: 100%;
+    max-width: 400px;
+
+    height: auto;
+
+    margin: 0 auto 20px;
+
+    border-radius: 5px;
+}
+
+.carte-lien p {
+    color: white;
+
+    font-family: 'Permanent Marker', cursive;
+    font-size: 20px;
+    line-height: 1.7;
+
+    text-align: center;
 }
 
 .actualite-date {
     color: var(--yellow);
+
     font-size: 9px;
     letter-spacing: 4px;
-    margin-bottom: 25px;
-}
 
-.actualite-carte p {
-    max-width: 750px;
-    color: white;
-    font-family: 'Permanent Marker', cursive;
-    font-size: clamp(18px, 3vw, 25px);
-    line-height: 1.8;
+    margin-bottom: 15px;
 }
 
 
@@ -424,14 +522,18 @@ h2 {
 
 .calendrier {
     padding: 110px 20px;
+
     text-align: center;
+
     background: #060606;
 }
 
 .calendrier-contenu {
     max-width: 900px;
+
     margin: auto;
     padding: 40px 20px;
+
     background: radial-gradient(
         ellipse at center,
         rgba(255,223,0,.055),
@@ -442,12 +544,15 @@ h2 {
 .calendrier-icon {
     color: var(--yellow);
     font-size: 48px;
+
     margin-bottom: 22px;
 }
 
 .calendrier-contenu p:not(.titre-graffiti) {
     margin-top: 22px;
+
     color: #999;
+
     font-size: 11px;
     line-height: 2.2;
     letter-spacing: 1px;
@@ -460,14 +565,18 @@ h2 {
 
 .anciennes-actus {
     padding: 110px 20px;
+
     text-align: center;
+
     background: #0b0b0b;
 }
 
 .archives-contenu {
     max-width: 900px;
+
     margin: auto;
     padding: 40px 20px;
+
     background: radial-gradient(
         ellipse at center,
         rgba(255,223,0,.045),
@@ -477,7 +586,9 @@ h2 {
 
 .archives-contenu p:not(.titre-graffiti) {
     margin-top: 22px;
+
     color: #999;
+
     font-size: 11px;
     line-height: 2.2;
     letter-spacing: 1px;
@@ -490,7 +601,9 @@ h2 {
 
 .effectifs {
     padding: 110px 20px;
+
     text-align: center;
+
     background:
         radial-gradient(
             ellipse at center,
@@ -502,13 +615,16 @@ h2 {
 
 .effectifs-contenu {
     max-width: 900px;
+
     margin: auto;
     padding: 40px 20px;
 }
 
 .effectifs-contenu p:not(.titre-graffiti) {
     margin-top: 22px;
+
     color: #999;
+
     font-size: 11px;
     line-height: 2.2;
     letter-spacing: 1px;
@@ -521,14 +637,18 @@ h2 {
 
 .chronologie {
     padding: 110px 20px;
+
     text-align: center;
+
     background: #0b0b0b;
 }
 
 .chronologie-contenu {
     max-width: 900px;
+
     margin: auto;
     padding: 40px 20px;
+
     background: radial-gradient(
         ellipse at center,
         rgba(255,223,0,.05),
@@ -538,7 +658,9 @@ h2 {
 
 .chronologie-contenu p:not(.titre-graffiti) {
     margin-top: 22px;
+
     color: #999;
+
     font-size: 11px;
     line-height: 2.2;
     letter-spacing: 1px;
@@ -551,6 +673,7 @@ h2 {
 
 .faq {
     padding: 110px 20px;
+
     background: #070707;
 }
 
@@ -562,9 +685,12 @@ h2 {
 details {
     margin: 0;
     padding: 23px 8px;
+
     background: transparent;
+
     border: none;
     border-bottom: 1px solid rgba(255,223,0,.17);
+
     transition: .3s;
 }
 
@@ -575,10 +701,14 @@ details[open] {
 
 summary {
     position: relative;
+
     padding-right: 40px;
+
     color: var(--yellow);
+
     cursor: pointer;
     list-style: none;
+
     font-size: 12px;
     font-weight: 900;
     line-height: 1.9;
@@ -590,11 +720,14 @@ summary::-webkit-details-marker {
 
 summary::after {
     content: "+";
+
     position: absolute;
     top: -5px;
     right: 5px;
+
     color: var(--yellow);
     font-size: 25px;
+
     transition: .3s;
 }
 
@@ -605,7 +738,9 @@ details[open] summary::after {
 
 details p {
     padding: 25px 5px 5px;
+
     color: #d0d0d0;
+
     font-family: 'Permanent Marker', cursive;
     font-size: 15px;
     line-height: 2;
@@ -613,10 +748,13 @@ details p {
 
 details img {
     display: block;
+
     width: 115px;
     max-width: 100%;
     height: auto;
+
     margin: 20px 0;
+
     filter: drop-shadow(0 0 12px rgba(255,223,0,.2));
 }
 
@@ -627,21 +765,28 @@ details img {
 
 footer {
     padding: 75px 20px 45px;
+
     text-align: center;
+
     background: #040404;
+
     border-top: 1px solid rgba(255,223,0,.18);
 }
 
 footer h3 {
     color: var(--yellow);
+
     font-family: 'Permanent Marker', cursive;
     font-size: clamp(19px, 4vw, 30px);
+
     margin-bottom: 25px;
+
     animation: lumiere 5s infinite;
 }
 
 footer p {
     color: #777;
+
     font-size: 9px;
     letter-spacing: 3px;
     line-height: 2;
@@ -684,6 +829,7 @@ footer p {
 
     nav {
         top: 75px;
+
         width: 100%;
         max-height: calc(100vh - 75px);
     }
@@ -731,6 +877,14 @@ footer p {
     details p {
         font-size: 14px;
     }
+
+    .carte-lien {
+        padding: 14px;
+    }
+
+    .carte-lien p {
+        font-size: 17px;
+    }
 }
 
 </style>
@@ -763,11 +917,17 @@ footer p {
     <nav id="menu">
 
         <a href="#accueil">HOME</a>
+
         <a href="#derniere-actu">DERNIÈRE ACTU</a>
+
         <a href="#calendrier">CALENDRIER</a>
+
         <a href="#anciennes-actus">ANCIENNES ACTUS</a>
+
         <a href="#effectifs">EFFECTIF</a>
+
         <a href="#chronologie">CHRONOLOGIE</a>
+
         <a href="#faq">FAQ</a>
 
     </nav>
@@ -787,9 +947,11 @@ footer p {
     <img
         src="Logo_officiel.png"
         class="logo"
-        alt="Logo de l'ACMH">
+        alt="Logo officiel de l'ACMH">
 
-    <h1>ATHLETIC CLUB DE MAGNY-LES-HAMEAUX</h1>
+    <h1>
+        ATHLETIC CLUB DE MAGNY-LES-HAMEAUX
+    </h1>
 
     <p class="devise">
         Il n'y a pas de secret dans la réussite
@@ -799,12 +961,14 @@ footer p {
 
 
 <!-- ==========================================
-     17. DERNIÈRE ACTU
+     17. DERNIÈRE ACTUALITÉ
 ========================================== -->
 
 <section class="actualites" id="derniere-actu">
 
-    <span class="section-tag">CE QUI SE PASSE AU CLUB</span>
+    <span class="section-tag">
+        CE QUI SE PASSE AU CLUB
+    </span>
 
     <h2>DERNIÈRE ACTUALITÉ</h2>
 
@@ -814,27 +978,28 @@ footer p {
         <span></span>
     </div>
 
-    
-<div class="actualite-carte">
+    <div class="actualite-carte">
 
-    <span class="actualite-date">ACTUALITÉ ACMH</span>
-<center>
-                <img src="Actu_Instagram.png" width="400" alt="Suivez nous sur Instagram!">
-   <a href="Actu_Instagram.html"
-        <div class="carre">
+        <span class="actualite-date">
+            ACTUALITÉ ACMH
+        </span>
 
-            </center>
+        <a href="Actu_Instagram.html" class="carte-lien">
 
-            <p>Premier logo "officiel" pour l'ACMH !</p>
-        </p>
-    
-        </div>
-    </a>
+            <img
+                src="Actu_Instagram.png"
+                alt="Actualité ACMH : suivez-nous sur Instagram">
 
-</div>
+            <p>
+                Premier logo "officiel" pour l'ACMH !
+            </p>
 
+        </a>
 
-    </section>
+    </div>
+
+</section>
+
 
 <!-- ==========================================
      18. CALENDRIER
@@ -842,7 +1007,9 @@ footer p {
 
 <section class="calendrier" id="calendrier">
 
-    <span class="section-tag">LES RENDEZ-VOUS DU CLUB</span>
+    <span class="section-tag">
+        LES RENDEZ-VOUS DU CLUB
+    </span>
 
     <h2>CALENDRIER</h2>
 
@@ -876,7 +1043,9 @@ footer p {
 
 <section class="anciennes-actus" id="anciennes-actus">
 
-    <span class="section-tag">LES ARCHIVES DU CLUB</span>
+    <span class="section-tag">
+        LES ARCHIVES DU CLUB
+    </span>
 
     <h2>ANCIENNES ACTUALITÉS</h2>
 
@@ -888,19 +1057,17 @@ footer p {
 
     <div class="archives-contenu">
 
-        <p class="titre-graffiti">
-                        <center>
-                <img src="Actu_newlogo1.png" width="400" alt="Premier logo officiel de l'ACMH">
-            <a href="logo-officiel.html"
-        <div class="carre">
-                        </center>
+        <a href="logo-officiel.html" class="carte-lien">
 
-            <p>Premier logo "officiel" pour l'ACMH !</p>
-        </p>
-    </a>
-               </div>
+            <img
+                src="Actu_newlogo1.png"
+                alt="Premier logo officiel de l'ACMH">
 
-       
+            <p>
+                Premier logo "officiel" pour l'ACMH !
+            </p>
+
+        </a>
 
         <p>
             RETROUVEZ ICI LES ACTUALITÉS,
@@ -919,7 +1086,9 @@ footer p {
 
 <section class="effectifs" id="effectifs">
 
-    <span class="section-tag">LES JOUEURS DU CLUB</span>
+    <span class="section-tag">
+        LES JOUEURS DU CLUB
+    </span>
 
     <h2>EFFECTIFS</h2>
 
@@ -951,7 +1120,9 @@ footer p {
 
 <section class="chronologie" id="chronologie">
 
-    <span class="section-tag">NOTRE PARCOURS</span>
+    <span class="section-tag">
+        NOTRE PARCOURS
+    </span>
 
     <h2>CHRONOLOGIE</h2>
 
@@ -984,7 +1155,9 @@ footer p {
 
 <section class="faq" id="faq">
 
-    <span class="section-tag">VOUS AVEZ DES QUESTIONS ?</span>
+    <span class="section-tag">
+        VOUS AVEZ DES QUESTIONS ?
+    </span>
 
     <h2>FAQ</h2>
 
@@ -995,6 +1168,7 @@ footer p {
     </div>
 
     <div class="faq-contenu">
+
 
         <details>
 
@@ -1028,6 +1202,7 @@ footer p {
 
                 La partie jaune et noire avec les aiglettes vient
                 de l'armoirie du premier seigneur de Magny-les-Hameaux.
+
                 Nous avons alors décidé de reprendre ces couleurs pour
                 faire une sorte de "conquête" en tant que seigneurs.
 
@@ -1040,7 +1215,9 @@ footer p {
 
         <details>
 
-            <summary>POURQUOI ATHLETIC CLUB DE MAGNY-LES-HAMEAUX ?</summary>
+            <summary>
+                POURQUOI ATHLETIC CLUB DE MAGNY-LES-HAMEAUX ?
+            </summary>
 
             <p>
                 On a choisi ce nom car le "Magny Football Club"
@@ -1057,7 +1234,9 @@ footer p {
 
         <details>
 
-            <summary>UN PROJET SUR COMBIEN DE TEMPS, QUELS OBJECTIFS ?</summary>
+            <summary>
+                UN PROJET SUR COMBIEN DE TEMPS, QUELS OBJECTIFS ?
+            </summary>
 
             <p>
                 Tout d'abord il faut savoir que vous n'êtes pas prêts
@@ -1098,7 +1277,9 @@ footer p {
 
         <details>
 
-            <summary>AU NIVEAU DES EFFECTIFS, QUELLE POLITIQUE DE RECRUTEMENT OU DE LICENCIEMENT SERA APPLIQUÉE ?</summary>
+            <summary>
+                AU NIVEAU DES EFFECTIFS, QUELLE POLITIQUE DE RECRUTEMENT OU DE LICENCIEMENT SERA APPLIQUÉE ?
+            </summary>
 
             <p>
                 Nous aimerions nous livrer à une politique de recrutement
@@ -1113,9 +1294,11 @@ footer p {
 
         </details>
 
+
     </div>
 
 </section>
+
 
 </main>
 
@@ -1126,13 +1309,19 @@ footer p {
 
 <footer>
 
-    <h3>CECI N'EST PAS UN SITE, C'EST UNE HISTOIRE.</h3>
+    <h3>
+        CECI N'EST PAS UN SITE, C'EST UNE HISTOIRE.
+    </h3>
 
-    <p>ATHLETIC CLUB DE MAGNY-LES-HAMEAUX</p>
+    <p>
+        ATHLETIC CLUB DE MAGNY-LES-HAMEAUX
+    </p>
 
     <br>
 
-    <p>© ACMH — TOUS DROITS RÉSERVÉS</p>
+    <p>
+        © ACMH — TOUS DROITS RÉSERVÉS
+    </p>
 
 </footer>
 
@@ -1146,6 +1335,9 @@ footer p {
 const bouton = document.getElementById("menuToggle");
 const menu = document.getElementById("menu");
 
+
+/* Fermeture du menu */
+
 function fermerMenu() {
 
     menu.classList.remove("active");
@@ -1155,6 +1347,9 @@ function fermerMenu() {
     bouton.setAttribute("aria-label", "Ouvrir le menu");
 
 }
+
+
+/* Ouverture et fermeture */
 
 bouton.addEventListener("click", function() {
 
@@ -1171,9 +1366,17 @@ bouton.addEventListener("click", function() {
 
 });
 
+
+/* Fermeture après sélection */
+
 menu.querySelectorAll("a").forEach(lien => {
+
     lien.addEventListener("click", fermerMenu);
+
 });
+
+
+/* Fermeture en cliquant ailleurs */
 
 document.addEventListener("click", function(event) {
 
@@ -1185,6 +1388,9 @@ document.addEventListener("click", function(event) {
     }
 
 });
+
+
+/* Fermeture avec Échap */
 
 document.addEventListener("keydown", function(event) {
 
