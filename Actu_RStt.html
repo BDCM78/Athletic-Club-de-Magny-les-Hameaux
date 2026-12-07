@@ -1,1 +1,510 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Instagram officiel - ACMH</title>
+
+    <link rel="icon" type="image/png" href="Logo_officiel.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==========================================
+   1. BASE ET COULEURS
+========================================== */
+
+:root {
+    --yellow: #ffdf00;
+    --yellow-light: #fff36b;
+    --black: #050505;
+    --dark: #101010;
+    --white: #f5f5f5;
+    --grey: #999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Orbitron', sans-serif;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--yellow);
+    color: black;
+}
+
+
+/* ==========================================
+   2. ANIMATIONS
+========================================== */
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fondu {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes lumiere {
+    0%, 100% {
+        text-shadow: 0 0 8px rgba(255,223,0,.25);
+    }
+
+    50% {
+        text-shadow: 0 0 22px rgba(255,223,0,.75);
+    }
+}
+
+
+/* ==========================================
+   3. IMAGE DE COUVERTURE
+========================================== */
+
+.image-titre {
+    width: 100%;
+    height: 480px;
+
+    position: relative;
+    overflow: hidden;
+
+    background: #080808;
+}
+
+.image-titre img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+
+    animation: fondu 2s ease;
+}
+
+.image-titre::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0) 25%,
+        rgba(0,0,0,.3) 55%,
+        #050505 100%
+    );
+}
+
+
+/* ==========================================
+   4. CONTENU DE L'ARTICLE
+========================================== */
+
+.article {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: -35px auto 0;
+    padding: 0 25px 70px;
+
+    position: relative;
+    z-index: 2;
+
+    animation: apparition 1.2s ease;
+}
+
+h1 {
+    color: var(--yellow);
+
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 900;
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.4;
+
+    margin-bottom: 18px;
+}
+
+.date {
+    color: var(--grey);
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    margin-bottom: 35px;
+}
+
+.description {
+    color: var(--white);
+
+    font-size: 14px;
+    line-height: 2.2;
+    letter-spacing: .3px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   5. LIEN INSTAGRAM
+========================================== */
+
+.instagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 550px;
+
+    margin: 45px auto;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255,223,0,.09),
+            transparent 75%
+        );
+
+    border: 1px solid rgba(255,223,0,.2);
+    border-radius: 8px;
+}
+
+.instagram p {
+    color: var(--yellow);
+
+    font-family: 'Permanent Marker', cursive;
+    font-size: 21px;
+
+    margin-bottom: 25px;
+}
+
+.instagram a {
+    display: inline-block;
+
+    padding: 17px 30px;
+
+    background: var(--yellow);
+    color: #050505;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+
+    border-radius: 4px;
+
+    transition: .3s ease;
+}
+
+.instagram a:hover {
+    background: white;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 0 25px rgba(255,223,0,.35);
+}
+
+
+/* ==========================================
+   6. RETOUR AU SITE
+========================================== */
+
+.retour {
+    display: inline-block;
+
+    color: var(--yellow);
+    text-decoration: none;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    margin-top: 30px;
+
+    transition: .3s ease;
+}
+
+.retour:hover {
+    color: white;
+    transform: translateX(-5px);
+}
+
+
+/* ==========================================
+   7. FOOTER
+========================================== */
+
+footer {
+    padding: 45px 20px;
+
+    text-align: center;
+
+    background: #040404;
+
+    border-top: 1px solid rgba(255,223,0,.15);
+}
+
+footer p {
+    color: #777;
+
+    font-size: 9px;
+    letter-spacing: 3px;
+    line-height: 2;
+}
+
+
+/* ==========================================
+   8. ACCESSIBILITÉ
+========================================== */
+
+:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================
+   9. RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .image-titre {
+        height: 300px;
+    }
+
+    .article {
+        padding: 0 18px 45px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .date {
+        font-size: 9px;
+        line-height: 2;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .instagram {
+        padding: 28px 15px;
+    }
+
+    .instagram p {
+        font-size: 18px;
+    }
+
+    .instagram a {
+        font-size: 10px;
+        padding: 15px 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     10. IMAGE DE COUVERTURE
+========================================== -->
+
+<div class="image-titre">
+
+    <img
+        src="Actu_Instagram.png"
+        alt="L'ACMH arrive sur tout vos réseaux! ">
+
+</div>
+
+
+<!-- ==========================================
+     11. ARTICLE
+========================================== -->
+
+<main class="article">
+
+    <h1>
+        SUIVEZ-NOUS SUR TOUT VOS RÉSEAUX !
+    </h1>
+
+    <p class="date">
+        ACTUALITÉ ACMH | 7 DÉCEMBRE 2026
+    </p>
+
+
+    <p class="description">
+
+        L'ACMH est à présent sur tout vos réseaux !
+
+        <br><br>
+
+      Vous pouvez nous suivre sur Instagram (communiqué il y a peu), Tik Tok, Youtube, Whatsapp, X (ex-Twiter) et Facebook prochainement.
+
+      <br> <br>
+      
+        Abonnez-vous pour nous soutenir dans notre projet ambitieux ! Nous vous expliquerons toute la création du club et vous pourrez suivre son évolution.
+
+    </p>
+
+
+    <!-- ==========================================
+         12. INSTAGRAM
+    ========================================== -->
+
+    <div class="instagram">
+
+        <p>
+            REJOIGNEZ L'AVENTURE ACMH !
+        </p>
+
+        <a
+            href="https://www.instagram.com/acmh_officiel/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            PAGE INSTAGRAM ↗
+
+        </a>
+
+       <a
+            href="https://x.com/atletic_club_mh"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            PAGE X (ex-Twiter) ↗
+
+        </a>
+
+       <a
+            href="https://www.youtube.com/@jalix_officiel"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            PAGE YOUTUBE ↗
+
+        </a>
+
+       <a
+            href="https://www.tiktok.com/@acmh_club"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            PAGE TIK TOK ↗
+
+        </a>
+
+       <a
+            href="https://web.whatsapp.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            PAGE WHATSAPP ↗
+
+        </a>
+
+             <a
+            href="/////"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            PROCHAINEMENT...
+
+        </a>
+
+    </div>
+
+
+    <!-- ==========================================
+         13. RETOUR
+    ========================================== -->
+
+    <a href="index.html" class="retour">
+
+        ← RETOUR AU SITE
+
+    </a>
+
+</main>
+
+
+<!-- ==========================================
+     14. FOOTER
+========================================== -->
+
+<footer>
+
+    <p>
+        ATHLETIC CLUB DE MAGNY-LES-HAMEAUX
+    </p>
+
+    <br>
+
+    <p>
+        © ACMH — TOUS DROITS RÉSERVÉS
+    </p>
+
+</footer>
+
+
+</body>
+</html>
